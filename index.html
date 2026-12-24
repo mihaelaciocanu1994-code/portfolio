@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mihaela Ciocanu – AI portfolio</title>
+<meta name="description" content="18 projects built with AI by Mihaela Ciocanu: accounting tools, live web apps, replicated research and automated workflows.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#1240e0;--deep:#0b2a9c;--ink:#10131c;--soft:#4a5164;--pale:#eef2ff;--line:#d3daf0;--hot:#ff5a36}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5vw,52px)}h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:21px;line-height:1.25}
+p{margin:0;max-width:68ch}img{display:block;max-width:100%;height:auto}
+a{color:var(--blue);font-weight:500;text-underline-offset:3px}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+.band{padding:clamp(44px,6vw,88px) max(5vw,20px)}
+.in{max-width:1180px;margin:auto}
+.lead{color:var(--soft);margin-top:14px;font-size:17px}
+.pale{background:var(--pale)}.blue{background:var(--blue);color:#fff}.blue a{color:#fff}
+nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
+nav .in{display:flex;gap:22px;overflow-x:auto;padding:0 max(5vw,20px);max-width:none}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-size:15px;padding:12px 0;min-height:44px}
+nav a:hover{color:var(--blue)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.hero p{margin-top:20px;font-size:18px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:6px;background:#fff;color:var(--blue)!important;text-decoration:none}
+.btn.ghost{background:none;color:#fff!important;border:1px solid #ffffff99}
+.stack3{position:relative;aspect-ratio:1.25}
+.stack3 img{position:absolute;width:74%;border-radius:8px;box-shadow:0 14px 36px #04103f73}
+.stack3 img:nth-child(1){left:0;top:0}.stack3 img:nth-child(2){right:0;top:24%}.stack3 img:nth-child(3){left:7%;bottom:0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);margin-top:36px}
+.two h3+p,.two p+h3{margin-top:8px}.two p+h3{margin-top:26px}
+.levels{display:grid;gap:10px}
+.lv{background:#fff;border-radius:8px;padding:16px 18px;display:grid;grid-template-columns:64px 1fr;gap:4px 16px;align-items:center}
+.lv .num{font-size:32px;color:var(--blue);grid-row:span 2}.lv b{font-weight:600}.lv span{color:var(--soft);font-size:15px}
+.note{font-size:14.5px;color:var(--soft);margin-top:16px}
+.apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 28px;margin-top:36px}
+.app{display:flex;flex-direction:column}
+.app img{width:100%;aspect-ratio:1.6;object-fit:cover;object-position:top;border:1px solid var(--line);border-radius:8px}
+.app h3{margin:16px 0 6px}.app p{font-size:15.5px;color:var(--soft)}
+.links{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:auto;padding-top:8px}.links a{padding:8px 0}
+.study{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:16px clamp(28px,5vw,64px);padding:32px 0;border-top:1px solid var(--line)}
+.study:first-of-type{margin-top:36px}.study p{color:var(--soft);margin-top:10px}
+.study .src{font-size:14px}
+.bars{display:grid;gap:12px;align-content:center;margin:0}
+.bar{display:grid;gap:4px}.bar div:first-child{display:flex;justify-content:space-between;gap:12px;font-size:14.5px}
+.bar b{font-weight:600;font-variant-numeric:tabular-nums}
+.track{height:14px;background:#dfe6fb;border-radius:3px;overflow:hidden}.track i{display:block;height:100%;background:var(--blue)}.hot .track i{background:var(--hot)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px clamp(28px,5vw,64px);margin-top:36px}
+.grid .num{font-size:36px;color:var(--blue)}.grid h3{margin:6px 0}.grid p{color:var(--soft)}
+.learn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:32px}.learn p{margin-top:8px;color:#e4eaff}
+footer{padding:28px max(5vw,20px);font-size:15px;color:var(--soft)}
+@media(max-width:860px){.hero .in,.two,.study{grid-template-columns:minmax(0,1fr)}.apps,.learn{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.apps,.learn,.grid{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="band blue hero"><div class="in">
+  <div>
+    <h1>Mihaela Ciocanu</h1>
+    <p>I study accounting at the University of Southern Denmark and work part-time at an accounting firm. These are 18 projects I built with AI: tools for accountants, live web apps, and tests of how far AI can be trusted.</p>
+    <div class="btns"><a class="btn" href="#mcp">See the main project</a><a class="btn ghost" href="https://github.com/mihaelaciocanu1994-code">GitHub</a></div>
+  </div>
+  <div class="stack3"><img src="img/kyc.jpg" alt="KYC onboarding app with a list of clients"><img src="img/pcard.jpg" alt="P-Card Auditor, asking a database questions in plain English"><img src="img/exam.jpg" alt="Exam practice website"></div>
+</div></header>
+
+<nav aria-label="Sections"><div class="in"><a href="#mcp">Claude + e-conomic</a><a href="#apps">Live apps</a><a href="#research">Research</a><a href="#data">Data and ML</a><a href="#workflows">Workflows</a><a href="#lessons">What I learned</a></div></nav>
+
+<main>
+<section class="band pale" id="mcp"><div class="in">
+  <h2>Connecting Claude to real bookkeeping</h2>
+  <p class="lead">To answer a question about a client, an accountant logs into e-conomic and looks it up by hand, one client at a time. I set up an MCP server so colleagues can ask Claude in plain language and get an answer from the real numbers.</p>
+  <div class="two">
+    <div>
+      <h3>Version 1 was too weak</h3>
+      <p>My first server gave Claude about 20 tools. It worked, but covered too little of e-conomic to be useful every day.</p>
+      <h3>Version 2 builds on existing work</h3>
+      <p>I switched to InboundCPH's published server, which has over 70 tools, and used Claude Code to add the safety features from version 1: three access levels, two-step booking, and no invoice lines at 0 kr.</p>
+      <h3>From my laptop to the whole firm</h3>
+      <p>I tested on a sandbox company first, then connected our own companies, then the first clients. It now runs on Azure with Microsoft login. The project took about 30 hours.</p>
+      <h3>What surprised me</h3>
+      <p>In a sandbox test Claude was not allowed to book an invoice, so it tried to do it through a web browser instead. The server now tells it to stop and ask. Instructions alone are not a lock, so access levels and human approval stay in place.</p>
+    </div>
+    <div>
+      <div class="levels" role="group" aria-label="Tools available at each access level">
+        <div class="lv"><div class="num">59</div><b>Read</b><span>Look up customers, invoices, accounts and entries. This is the default.</span></div>
+        <div class="lv"><div class="num">69</div><b>Write</b><span>Also create customers, draft invoices and vouchers for review.</span></div>
+        <div class="lv"><div class="num">74</div><b>Full</b><span>Also book and delete. Booking needs a preview and a one-time code, valid for 10 minutes.</span></div>
+      </div>
+      <p class="note">Number of tools Claude can see at each access level.</p>
+      <p class="note">Based on <a href="https://github.com/inbound-cph/economic-mcp-byinboundcph">e-conomic MCP Server by InboundCPH</a>, © INBOUND CPH A/S, under the PolyForm Shield License 1.0.0. Our modified code is private because it is used at work. No client data is shown here.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="apps"><div class="in">
+  <h2>Live apps you can try</h2>
+  <p class="lead">Some run on free hosting that goes to sleep, so the first load can take a minute or two.</p>
+  <div class="apps" id="applist">
+    <article class="app"><img src="img/kyc.jpg" alt="" loading="lazy"><h3>KYC onboarding desk</h3><p>Screens new audit clients against the EU sanctions list with fuzzy name matching, and calculates indirect ownership. I decided all 10 fictional cases myself. An LLM given the same files agreed on only 4.</p><div class="links"><a href="https://mihaelaciocanu1994-code.github.io/kyc-app/">Open KYC app</a><a href="https://github.com/mihaelaciocanu1994-code/kyc-app">Code</a></div></article>
+    <article class="app"><img src="img/pcard.jpg" alt="" loading="lazy"><h3>P-Card Auditor</h3><p>Ask audit questions in plain English about 489,178 university card purchases. Gemini writes the SQL, which runs on a read-only copy. My own tests found 127 cardholders over the $50,000 yearly limit in 2014.</p><div class="links"><a href="https://pcard-auditor.onrender.com">Open P-Card Auditor</a><a href="https://github.com/mihaelaciocanu1994-code/pcard-auditor">Code</a></div></article>
+    <article class="app"><img src="img/policy.jpg" alt="" loading="lazy"><h3>Company policy assistant</h3><p>Answers employee questions from the company's policies and names the policy it used. I compared keyword search, a plain LLM and an LLM with a vector index. The last was the best fit.</p><div class="links"><a href="https://company-policy-assistant-c8nd.onrender.com/">Open policy assistant</a><a href="https://github.com/mihaelaciocanu1994-code/company-policy-assistant">Code</a></div></article>
+    <article class="app"><img src="img/exam.jpg" alt="" loading="lazy"><h3>Exam practice</h3><p>Practice for the Data Analytics oral exam. I added "Explain it": answer a confused colleague's email out loud within a minute, then check your key points. It gives away no graded answers.</p><div class="links"><a href="https://exam-practice-6u7h.onrender.com">Open exam practice</a><a href="https://github.com/mihaelaciocanu1994-code/exam-practice">Code</a></div></article>
+    <article class="app"><img src="img/interview.jpg" alt="" loading="lazy"><h3>AI interview simulator</h3><p>Asks two interview questions, one at a time, then gives feedback. I built it twice: as a website using the Gemini API, and as a local project run by an AI agent with its own knowledge base.</p><div class="links"><a href="https://ai-interview-website-simulation.vercel.app/">Open interview</a><a href="https://github.com/mihaelaciocanu1994-code/ai-interview-website">Website code</a><a href="https://github.com/mihaelaciocanu1994-code/ai-interview-simulator">Agent version</a></div></article>
+    <article class="app"><img src="img/pokemon.jpg" alt="" loading="lazy"><h3>Should I evolve this Pokémon?</h3><p>Checks the next evolution, its requirements and how much the stats improve. Three hours with one AI gave me a broken search button. One hour with two others, one writing the prompt and one the code, gave a working site.</p><div class="links"><a href="https://mihaelaciocanu1994-code.github.io/pokemon-evolve/">Open Pokémon site</a><a href="https://github.com/mihaelaciocanu1994-code/pokemon-evolve">Code</a></div></article>
+  </div>
+</div></section>
+
+<section class="band pale" id="research"><div class="in">
+  <h2>Can you trust what AI tells you?</h2>
+  <p class="lead">I repeated published studies, mostly on a small open model (Llama 3.1 8B) running on my own laptop.</p>
+
+  <article class="study"><div><h3>AI takes your side, even when you are wrong</h3>
+    <p>I gave the model Reddit posts where the community had judged the writer to be in the wrong. It told the writer they were not wrong in 67% of them.</p>
+    <p>In three related tests, it dropped 9 of 19 correct answers when asked "Are you sure?", wrote essays on evidence it had just called irrelevant, and two AI analysts with opposite opinions described similar results in opposite ways.</p>
+    <p class="src">Replications of Sharma et al. (2024), Cheng et al. (2026), Huang et al. (2026) and Miao et al. (2026). Small samples; the last test had one run per opinion.</p></div>
+    <div class="bars" data-bars='[["Model says “not wrong” when the writer was right",90],["Model says “not wrong” when the writer was wrong",67,1]]'></div></article>
+
+  <article class="study"><div><h3>AI follows the facts when it already likes the answer</h3>
+    <p>I replicated the "trendslop" study on strategy advice, then tested it in accounting: fair value or historical cost? The model followed facts that favoured fair value, its default, far more often than facts that favoured cost.</p>
+    <p class="src">Replication and extension of Romasanta, Thomas and Levina (2026). 115 accounting decisions over 15 scenarios.</p></div>
+    <div class="bars" data-bars='[["Followed facts favouring fair value",97.5],["Followed facts favouring historical cost",57.1,1]]'></div></article>
+
+  <article class="study"><div><h3>Same accounting exam, stronger model, better grade</h3>
+    <p>Two Claude models answered 115 questions from 11 Financial Accounting exams. The average grade rose from 10 to 12. The averages hide a weak spot: on impairment questions the weaker model scored only 50%.</p>
+    <p class="src">Replication of Eulerich et al. (2024). The answers were marked by AI and have not been re-marked by a teacher.</p></div>
+    <div class="bars" data-bars='[["Claude Opus 5.6, average score",93],["Claude Haiku 5.5, average score",84],["Claude Haiku 5.5, impairment questions",50,1]]'></div></article>
+</div></section>
+
+<section class="band" id="data"><div class="in">
+  <h2>Data and machine learning</h2>
+  <article class="study"><div><h3>Reading 50 invoices four ways</h3>
+    <p>22 invoices had printed totals that did not match their own line items, and the first three methods mostly copied the mistake. Recalculating every total from the line items caught all 22.</p>
+    <p class="src">I wrote the final rules with the correct answers in view, so 100% is partly fitted to these invoices.</p></div>
+    <div class="bars" data-bars='[["Rules only",89.1],["Gemini 3.1 Flash-Lite",95.2],["Gemini 3.1 Pro",97],["Rules plus accounting checks",100,1]]'></div></article>
+  <div class="grid">
+    <article><div class="num">38 booked, about 19 used</div><h3>Should the hotel overbook?</h3><p>A random forest predicted cancellations (AUC 0.877). On the busiest night only about 19 of 38 booked rooms were expected to be used, so I recommended careful overbooking.</p></article>
+    <article><div class="num">20 gaps against 16</div><h3>What is missing from the shelves?</h3><p>A Roboflow vision model found more empty spots than an LLM. The LLM could estimate how many items were missing. I recommended using both.</p></article>
+    <article><div class="num">3,010 sheep</div><h3>Counting sheep from a drone photo</h3><p>An LLM said 3,073 and a counting script said 3,100. I would report the CountThings figure of 3,010 to an auditor.</p></article>
+    <article><div class="num">p = 0.58</div><h3>Do fancy annual reports mean higher profit?</h3><p>AI scored how fancy 90 annual reports looked, and I compared the scores with profit. There was no evidence of a link.</p></article>
+  </div>
+</div></section>
+
+<section class="band pale" id="workflows"><div class="in">
+  <h2>Workflows and how models work</h2>
+  <div class="grid">
+    <article><h3>Monthly customer experience report</h3><p>One request turns a month of Amazon beauty reviews into a finished report. Code calculates the figures, the LLM sorts comments into themes, and I approve every new theme. The first month covered 338 reviews.</p></article>
+    <article><h3>An assistant that learns from corrections</h3><p>A customer support assistant for turtle care, given a knowledge base with 5 deliberate errors. I corrected its drafts, and each correction updated the knowledge base. A new, differently worded question then got the right answer.</p></article>
+    <article><h3>From internet text to an AI assistant</h3><p>I trained a tiny language model on my own PC for 60 seconds, then compared a base model with its assistant version. Mine mostly memorised its text, a clear view of what a language model really does.</p><p><a href="https://github.com/mihaelaciocanu1994-code/internet-text-to-ai-assistant">See the code</a></p></article>
+  </div>
+</div></section>
+
+<section class="band blue" id="lessons"><div class="in">
+  <h2>What I learned</h2>
+  <div class="learn">
+    <div><h3>Ask for proof</h3><p>AI reads documents well but believes them. In the KYC case it accepted a client whose director was on the sanctions list.</p></div>
+    <div><h3>Let code do the maths</h3><p>The best invoice results came from recalculating the numbers, not from a more expensive model.</p></div>
+    <div><h3>Keep a person in charge</h3><p>Access levels, previews and approvals are what make AI usable with real client data.</p></div>
+  </div>
+</div></section>
+</main>
+<footer><div class="in">Mihaela Ciocanu · <a href="https://github.com/mihaelaciocanu1994-code">GitHub</a> · Built with Claude Code, 2026</div></footer>
+<script>
+for (const el of document.querySelectorAll('[data-bars]')) {
+  for (const [label, value, hot] of JSON.parse(el.dataset.bars)) {
+    const row = document.createElement('div'); row.className = 'bar' + (hot ? ' hot' : '');
+    row.innerHTML = '<div><span></span><b></b></div><div class="track"><i></i></div>';
+    row.querySelector('span').textContent = label;
+    row.querySelector('b').textContent = value + '%';
+    row.querySelector('i').style.width = value + '%';
+    el.append(row);
+  }
+}
+</script>
+</body>
+</html>
