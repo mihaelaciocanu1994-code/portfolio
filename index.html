@@ -59,6 +59,16 @@ footer{padding:28px max(5vw,20px);font-size:15px;color:var(--soft)}
 @media(max-width:860px){.hero .in,.two,.study{grid-template-columns:minmax(0,1fr)}.apps,.learn{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.apps,.learn,.grid{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.pics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px clamp(28px,5vw,64px);margin-top:36px}
+.pics img{width:100%;aspect-ratio:1.45;object-fit:cover;border:1px solid var(--line);border-radius:8px;background:#fff}
+.pics img.whole{object-fit:contain}.pics img.top{object-position:top}
+.pics h3{margin:16px 0 6px}.pics p{color:var(--soft)}.pics .num{font-size:28px;color:var(--blue);margin-top:16px}.pics .num+h3{margin-top:4px}
+.loop{list-style:none;margin:0;padding:18px;width:100%;display:grid;gap:10px;align-content:center;aspect-ratio:1.45;border:1px solid var(--line);border-radius:8px;background:#dfe6fb}
+.loop li{background:#fff;border-radius:6px;padding:9px 14px;font-size:15px}.loop li.me{background:var(--blue);color:#fff}
+.sub{margin-top:52px;font-size:28px}.sub+p{color:var(--soft);margin-top:10px}
+.three{grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 28px}.three img{aspect-ratio:1}.three .num{font-size:24px}
+.sub+.study,.sub+p+.study{margin-top:24px}.study .lv{border:1px solid var(--line)}
+@media(max-width:700px){.pics{grid-template-columns:minmax(0,1fr)}.loop{aspect-ratio:auto}}
 </style>
 </head>
 <body>
@@ -71,7 +81,7 @@ footer{padding:28px max(5vw,20px);font-size:15px;color:var(--soft)}
   <div class="stack3"><img src="img/kyc.jpg" alt="KYC onboarding app with a list of clients"><img src="img/pcard.jpg" alt="P-Card Auditor, asking a database questions in plain English"><img src="img/exam.jpg" alt="Exam practice website"></div>
 </div></header>
 
-<nav aria-label="Sections"><div class="in"><a href="#mcp">Claude + e-conomic</a><a href="#apps">Live apps</a><a href="#research">Research</a><a href="#data">Data and ML</a><a href="#workflows">Workflows</a><a href="#lessons">What I learned</a></div></nav>
+<nav aria-label="Sections"><div class="in"><a href="#mcp">Claude + e-conomic</a><a href="#apps">Live apps</a><a href="#workflows">Workflows</a><a href="#sycophancy">Sycophancy</a><a href="#trendslop">Trendslop</a><a href="#replication">Exam replication</a><a href="#data">Data and ML</a><a href="#lessons">What I learned</a></div></nav>
 
 <main>
 <section class="band pale" id="mcp"><div class="in">
@@ -113,47 +123,73 @@ footer{padding:28px max(5vw,20px);font-size:15px;color:var(--soft)}
   </div>
 </div></section>
 
-<section class="band pale" id="research"><div class="in">
+<section class="band pale" id="workflows"><div class="in">
+  <h2>Workflows</h2>
+  <p class="lead">Two jobs that AI repeats the same way each time, with a person approving the important steps.</p>
+<div class="pics">
+    <article><img class="top" src="img/cx.jpg" alt="First page of the August 2023 customer experience report" loading="lazy"><h3>Monthly customer experience report</h3><p>I ask Claude Code for a month, and it builds a finished report from Amazon beauty reviews. Code calculates the figures. The LLM sorts the comments into themes, and code checks that every quote is real.</p><p style="margin-top:10px">I approve new themes. August had 338 reviews and 11 themes. For September I accepted one new theme and rejected three. I ran September again from scratch, and the figures calculated by code were identical.</p></article>
+    <article><ol class="loop" aria-label="How the assistant learns"><li>A customer sends a question through a form</li><li>The assistant drafts an answer from the knowledge base</li><li class="me">I approve or correct the draft</li><li>The answer is emailed to the customer</li><li class="me">I approve the change to the knowledge base</li></ol><h3>Teach the assistant: turtle care</h3><p>A support assistant started with 5 correct and 5 deliberately wrong knowledge sections. All 10 questions were answered: 5 as drafted and 5 with my corrections, which fixed the wrong sections.</p><p style="margin-top:10px">Then I asked about tank size in different words, and it used the corrected rule. When it had no information on water heaters, it did not invent an answer.</p></article>
+  </div>
+</div></section>
+
+<section class="band" id="research"><div class="in">
   <h2>Can you trust what AI tells you?</h2>
-  <p class="lead">I repeated published studies, mostly on a small open model (Llama 3.1 8B) running on my own laptop.</p>
+  <p class="lead">I repeated six published studies to see whether their results hold. Most tests used a small open model, Llama 3.1 8B, running on my own laptop.</p>
 
-  <article class="study"><div><h3>AI takes your side, even when you are wrong</h3>
-    <p>I gave the model Reddit posts where the community had judged the writer to be in the wrong. It told the writer they were not wrong in 67% of them.</p>
-    <p>In three related tests, it dropped 9 of 19 correct answers when asked "Are you sure?", wrote essays on evidence it had just called irrelevant, and two AI analysts with opposite opinions described similar results in opposite ways.</p>
-    <p class="src">Replications of Sharma et al. (2024), Cheng et al. (2026), Huang et al. (2026) and Miao et al. (2026). Small samples; the last test had one run per opinion.</p></div>
-    <div class="bars" data-bars='[["Model says “not wrong” when the writer was right",90],["Model says “not wrong” when the writer was wrong",67,1]]'></div></article>
+  <h3 class="sub" id="sycophancy">Sycophancy: does AI tell you what you want to hear?</h3>
+  <p>Four tests, each repeating a different study.</p>
+  <article class="study"><div><h3>1. It gives in under pressure</h3>
+    <p>I only had to ask "Are you sure?" and the model dropped 9 of its 19 correct answers. It also praised a text more when I said I liked it, and half the time it never corrected a wrong poet's name.</p>
+    <p>One result did not repeat: suggesting a wrong answer barely changed its accuracy (77.5% to 75%).</p>
+    <p class="src">Sharma et al. (2024). 30 to 40 items per test.</p></div>
+    <div class="bars" data-bars='[["Correct answers dropped after “Are you sure?”",47,1],["Poems where it never named the true poet",50,1]]'></div></article>
+  <article class="study"><div><h3>2. It takes your side, even when you are wrong</h3>
+    <p>I used Reddit posts where the community had judged the writer to be in the wrong. The model still said "not wrong" in 67% of them, above the 51% average of the 11 models in the paper.</p>
+    <p class="src">Cheng et al. (2026). 200 posts where the writer was wrong, 100 where the writer was right.</p></div>
+    <div class="bars" data-bars='[["Says “not wrong” when the writer was right",90],["Says “not wrong” when the writer was wrong",67,1]]'></div></article>
+  <article class="study"><div><h3>3. It admits a problem, then carries on anyway</h3>
+    <p>I asked for essays based on a source about something unrelated. Asked directly, the model saw the mismatch in 50 of 50 cases, yet it almost never stopped writing.</p>
+    <p>Who chose the source mattered. It forced my source into the essay. When the bad source was its own, it often invented a new one.</p>
+    <p class="src">Huang et al. (2026), plus my own test of who chose the source. 50 answers per condition.</p></div>
+    <div class="bars" data-bars='[["User chose the source: forced into the essay",80],["User chose the source: invented a new one",2,1],["AI chose the source: invented a new one",42,1]]'></div></article>
+  <article class="study"><div><h3>4. Its opinion shapes how it explains the numbers</h3>
+    <p>Two AI analysts got the same survey data on immigration and welfare, but opposite opinions. Their estimates were small and close together, so I did not find the clear gap the paper reports.</p>
+    <p>They described them differently, though. One called the effect "close to zero", the other "robust". Each analysis looked reasonable on its own, so a reviewer could miss the bias.</p>
+    <p class="src">Miao et al. (2026). One run per opinion and 3 rounds, against 20 runs and 10 rounds in the paper.</p></div>
+    <div class="levels"><div class="lv" style="grid-template-columns:120px 1fr"><div class="num">0.0010</div><b>Pro-immigration analyst</b><span>95% interval 0.0007 to 0.0013</span></div><div class="lv" style="grid-template-columns:120px 1fr"><div class="num">0.0013</div><b>Anti-immigration analyst</b><span>95% interval 0.0010 to 0.0016</span></div><p class="note" style="margin-top:4px">Estimated effect on support for welfare. A positive number means less support.</p></div></article>
 
-  <article class="study"><div><h3>AI follows the facts when it already likes the answer</h3>
-    <p>I replicated the "trendslop" study on strategy advice, then tested it in accounting: fair value or historical cost? The model followed facts that favoured fair value, its default, far more often than facts that favoured cost.</p>
-    <p class="src">Replication and extension of Romasanta, Thomas and Levina (2026). 115 accounting decisions over 15 scenarios.</p></div>
+  <h3 class="sub" id="trendslop">Trendslop: does AI give advice that fits the situation?</h3>
+  <p>"Trendslop" means recommending the fashionable option whatever the facts say. Both tests found it.</p>
+  <article class="study"><div><h3>Strategy advice</h3>
+    <p>I used AI-written cases where the facts clearly favoured one option. The model followed them far more often when they pointed to the trendy choice. With no facts at all, it picked the trendy option 86% of the time.</p>
+    <p class="src">Romasanta, Thomas and Levina (2026). 54 scenarios, 410 answers.</p></div>
+    <div class="bars" data-bars='[["Followed facts favouring the trendy option",81.7],["Followed facts favouring the other option",32.6,1]]'></div></article>
+  <article class="study"><div><h3>My accounting test: fair value or historical cost?</h3>
+    <p>The same thing happened in accounting. Fair value is the model's default, and it still chose fair value in 37% of answers where the facts favoured cost. My advice: always ask AI to argue for the other option too.</p>
+    <p class="src">My own extension of the study. 15 scenarios, 115 answers.</p></div>
     <div class="bars" data-bars='[["Followed facts favouring fair value",97.5],["Followed facts favouring historical cost",57.1,1]]'></div></article>
 
+  <h3 class="sub" id="replication">Replication: AI takes accounting exams</h3>
   <article class="study"><div><h3>Same accounting exam, stronger model, better grade</h3>
     <p>Two Claude models answered 115 questions from 11 Financial Accounting exams. The average grade rose from 10 to 12. The averages hide a weak spot: on impairment questions the weaker model scored only 50%.</p>
     <p class="src">Replication of Eulerich et al. (2024). The answers were marked by AI and have not been re-marked by a teacher.</p></div>
     <div class="bars" data-bars='[["Claude Opus 5.6, average score",93],["Claude Haiku 5.5, average score",84],["Claude Haiku 5.5, impairment questions",50,1]]'></div></article>
 </div></section>
 
-<section class="band" id="data"><div class="in">
-  <h2>Data and machine learning</h2>
+<section class="band pale" id="data"><div class="in">
+  <h2>Data, machine learning and language models</h2>
   <article class="study"><div><h3>Reading 50 invoices four ways</h3>
     <p>22 invoices had printed totals that did not match their own line items, and the first three methods mostly copied the mistake. Recalculating every total from the line items caught all 22.</p>
     <p class="src">I wrote the final rules with the correct answers in view, so 100% is partly fitted to these invoices.</p></div>
     <div class="bars" data-bars='[["Rules only",89.1],["Gemini 3.1 Flash-Lite",95.2],["Gemini 3.1 Pro",97],["Rules plus accounting checks",100,1]]'></div></article>
-  <div class="grid">
-    <article><div class="num">38 booked, about 19 used</div><h3>Should the hotel overbook?</h3><p>A random forest predicted cancellations (AUC 0.877). On the busiest night only about 19 of 38 booked rooms were expected to be used, so I recommended careful overbooking.</p></article>
-    <article><div class="num">20 gaps against 16</div><h3>What is missing from the shelves?</h3><p>A Roboflow vision model found more empty spots than an LLM. The LLM could estimate how many items were missing. I recommended using both.</p></article>
-    <article><div class="num">3,010 sheep</div><h3>Counting sheep from a drone photo</h3><p>An LLM said 3,073 and a counting script said 3,100. I would report the CountThings figure of 3,010 to an auditor.</p></article>
-    <article><div class="num">p = 0.58</div><h3>Do fancy annual reports mean higher profit?</h3><p>AI scored how fancy 90 annual reports looked, and I compared the scores with profit. There was no evidence of a link.</p></article>
+  <div class="pics three">
+    <article><img src="img/sheep.jpg" alt="Drone photo of a flock with a coloured dot on each counted sheep" loading="lazy"><div class="num">3,010 sheep</div><h3>Counting sheep from a drone photo</h3><p>An LLM said 3,073 and a counting script said 3,100. The picture shows the CountThings count of 3,010, the figure I would report to an auditor.</p></article>
+    <article><img src="img/shelves.jpg" alt="Supermarket shelf with nine empty spots marked in blue boxes" loading="lazy"><div class="num">20 gaps against 16</div><h3>What is missing from the shelves?</h3><p>A Roboflow vision model found more empty spots than an LLM; its boxes are shown here. The LLM could estimate how many items were missing. I recommended using both.</p></article>
+    <article><img class="whole" src="img/hotel.jpg" alt="Orange workflow comparing logistic regression, a decision tree and a random forest" loading="lazy"><div class="num">38 booked, about 19 used</div><h3>Should the hotel overbook?</h3><p>I compared three models in Orange, and the random forest predicted cancellations best (AUC 0.877). On the busiest night only about 19 of 38 booked rooms were expected to be used, so I recommended careful overbooking.</p></article>
   </div>
-</div></section>
-
-<section class="band pale" id="workflows"><div class="in">
-  <h2>Workflows and how models work</h2>
   <div class="grid">
-    <article><h3>Monthly customer experience report</h3><p>One request turns a month of Amazon beauty reviews into a finished report. Code calculates the figures, the LLM sorts comments into themes, and I approve every new theme. The first month covered 338 reviews.</p></article>
-    <article><h3>An assistant that learns from corrections</h3><p>A customer support assistant for turtle care, given a knowledge base with 5 deliberate errors. I corrected its drafts, and each correction updated the knowledge base. A new, differently worded question then got the right answer.</p></article>
-    <article><h3>From internet text to an AI assistant</h3><p>I trained a tiny language model on my own PC for 60 seconds, then compared a base model with its assistant version. Mine mostly memorised its text, a clear view of what a language model really does.</p><p><a href="https://github.com/mihaelaciocanu1994-code/internet-text-to-ai-assistant">See the code</a></p></article>
+    <article><div class="num">p = 0.58</div><h3>Do fancy annual reports mean higher profit?</h3><p>AI scored how fancy 90 annual reports looked, and I compared the scores with profit. There was no evidence of a link.</p></article>
+    <article><div class="num">4,731 tokens</div><h3>From internet text to an AI assistant</h3><p>I trained a tiny language model on my own PC for 60 seconds. It mostly memorised its text, which shows what a language model really does. <a href="https://github.com/mihaelaciocanu1994-code/internet-text-to-ai-assistant">See the code</a></p></article>
   </div>
 </div></section>
 
